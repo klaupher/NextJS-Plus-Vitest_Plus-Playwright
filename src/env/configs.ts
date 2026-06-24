@@ -1,0 +1,63 @@
+import { posix } from 'path';
+
+const commonKeys = {
+  drizzleSchemaFiles: [
+    posix.join('src', 'core', 'todo', 'schema', 'drizzle-todo-table-schema.ts'),
+  ],
+  drizzleMigrationsFolder: posix.join('src', 'db', 'drizzle', 'migrations'),
+};
+
+const envConfig = {
+  development: {
+    databaseFile: 'dev.db.sqlite3',
+    currentEnv: 'development',
+    ...commonKeys,
+  },
+  production: {
+    databaseFile: 'prod.db.sqlite3',
+    currentEnv: 'production',
+    ...commonKeys,
+  },
+  e2e: {
+    databaseFile: 'e2e.test.db.sqlite3',
+    currentEnv: 'e2e',
+    ...commonKeys,
+  },
+  test: {
+    databaseFile: 'int.test.db.sqlite3',
+    currentEnv: 'test',
+    ...commonKeys,
+  },
+} as const;
+
+type ConfigByEnv = {
+  readonly databaseFile: string;
+  readonly currentEnv: keyof EnvConfigs;
+} & typeof commonKeys;
+
+type EnvConfigs = typeof envConfig;
+type AllowedEnvKeys = keyof EnvConfigs;
+
+function isValidEnv(env: string): env is AllowedEnvKeys {
+  return Object.keys(envConfig).includes(env);
+}
+
+export function checkEnv(): AllowedEnvKeys {
+  const currentEnv = process.env.CURRENT_ENV;
+
+  if (!currentEnv || !isValidEnv(currentEnv)) {
+    throw new Error('Verifique os .env* e os valores em src/env/configs.ts');
+  }
+  return currentEnv;
+}
+
+export function getFullEnv() {
+  const currentEnv = checkEnv();
+  console.log('CurrentEnv ->', currentEnv);
+  return envConfig[currentEnv];
+}
+
+export function getEnv<C extends keyof ConfigByEnv>(key: C) {
+  const currentEnv = checkEnv();
+  return envConfig[currentEnv][key];
+}
