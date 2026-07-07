@@ -53,7 +53,6 @@ export function checkEnv(): AllowedEnvKeys {
 
 export function getFullEnv() {
   const currentEnv = checkEnv();
-  console.log('CurrentEnv ->', currentEnv);
   return envConfig[currentEnv];
 }
 

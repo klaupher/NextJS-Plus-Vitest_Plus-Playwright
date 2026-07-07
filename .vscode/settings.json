@@ -2,13 +2,17 @@
   "window.zoomLevel": 0,
   "breadcrumbs.enabled": true,
   "debug.console.fontSize": 11,
+  "terminal.integrated.fontFamily": "Consolas, 'Courier New', monospace",
   "terminal.integrated.fontSize": 11,
   "workbench.activityBar.location": "top",
   "workbench.editor.labelFormat": "short",
   "files.eol": "\n", // Final de linha sempre será LF
-  "editor.fontSize": 14,
+  "editor.fontFamily": "'Cascadia Code', 'Source Code Pro'",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 15,
   "editor.tabSize": 2,
   "editor.lineNumbers": "on",
+  "editor.lineHeight": 1.7,
   "editor.glyphMargin": false,
   // 🛠 Formatação e Lint
   "editor.defaultFormatter": "esbenp.prettier-vscode",
